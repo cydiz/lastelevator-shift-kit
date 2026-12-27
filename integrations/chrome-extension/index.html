@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Last Elevator — Offline Shift Comparator &amp; 12-Threat Field Kit</title>
+<meta name="description" content="Free offline companion tool for The Last Elevator (lastelevatorgame.org). Compare Classic, Daily Shift and Endless runs, track 3/7/11/15 checkpoints, and filter all 12 monsters.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <p class="eyebrow">Offline Companion Tool · MIT Licensed</p>
+    <h1>The Last Elevator Shift Kit</h1>
+    <p class="lead">Compare runs using official tie-break rules, diagnose 14/15 checkpoint misses, and filter all 12 monsters by location. Play the free browser horror game at <a href="https://lastelevatorgame.org/">lastelevatorgame.org</a>.</p>
+    <nav class="links">
+      <a class="btn primary" href="https://lastelevatorgame.org/#play">Play Free Online</a>
+      <a class="btn" href="https://lastelevatorgame.org/monsters/">All 12 Monsters</a>
+      <a class="btn" href="https://lastelevatorgame.org/walkthrough/">Walkthrough</a>
+      <a class="btn" href="https://lastelevatorgame.org/save-all-15/">Save All 15</a>
+      <a class="btn" href="https://lastelevatorgame.org/endings/">3 Endings</a>
+    </nav>
+    <p class="utc" id="utc-banner"></p>
+  </header>
+
+  <section class="card">
+    <h2>1. Run Score Comparator (A − B)</h2>
+    <div class="row">
+      <label>Mode
+        <select id="mode">
+          <option value="classic">Classic (Saved → Fastest Time)</option>
+          <option value="daily">Daily Shift (Saved → Fastest Time)</option>
+          <option value="endless">Endless (Stops → Saved → Fastest Time)</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid2">
+      <fieldset>
+        <legend>Run A</legend>
+        <label>Label <input id="a-label" value="Run A"></label>
+        <label>Stops cleared <input id="a-stops" type="number" min="0" max="2048" value="32"></label>
+        <label>Survivors saved <input id="a-saved" type="number" min="0" max="2048" value="15"></label>
+        <label>Active time (mm:ss.mmm) <input id="a-time" value="2:34.120"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Run B</legend>
+        <label>Label <input id="b-label" value="Run B"></label>
+        <label>Stops cleared <input id="b-stops" type="number" min="0" max="2048" value="32"></label>
+        <label>Survivors saved <input id="b-saved" type="number" min="0" max="2048" value="14"></label>
+        <label>Active time (mm:ss.mmm) <input id="b-time" value="2:28.500"></label>
+      </fieldset>
+    </div>
+    <div class="actions">
+      <button id="run-compare" class="btn primary" type="button">Compare Runs</button>
+      <button id="dl-csv" class="btn" type="button">Download CSV</button>
+      <button id="dl-json" class="btn" type="button">Download JSON</button>
+    </div>
+    <p id="cmp-error" class="err" role="alert"></p>
+    <pre id="cmp-out" class="out"></pre>
+  </section>
+
+  <section class="card">
+    <h2>2. 32-Stop Checkpoint Tracker (3 / 7 / 11 / 15)</h2>
+    <div class="grid4">
+      <label>Stop 5 (target 3) <input id="cp5" type="number" min="0" max="15" value="3"></label>
+      <label>Stop 14 (target 7) <input id="cp14" type="number" min="0" max="15" value="7"></label>
+      <label>Stop 23 (target 11) <input id="cp23" type="number" min="0" max="15" value="10"></label>
+      <label>Stop 32 (target 15) <input id="cp32" type="number" min="0" max="15" value="14"></label>
+    </div>
+    <button id="run-cp" class="btn" type="button">Diagnose Checkpoints</button>
+    <p id="cp-error" class="err" role="alert"></p>
+    <pre id="cp-out" class="out"></pre>
+  </section>
+
+  <section class="card">
+    <h2>3. All 12 Monsters Field Filter</h2>
+    <div class="grid3">
+      <label>Location
+        <select id="f-room">
+          <option value="all">All 3 locations (12)</option>
+          <option value="office">Office (4)</option>
+          <option value="ward">Hospital ward (4)</option>
+          <option value="atrium">Greenhouse (4)</option>
+        </select>
+      </label>
+      <label>Action
+        <select id="f-action">
+          <option value="all">All actions</option>
+          <option value="close-on-reveal">Close on reveal (9)</option>
+          <option value="close-after-plus-one">Close after +1 (3 pursuers)</option>
+        </select>
+      </label>
+      <label>Keyword <input id="f-query" placeholder="e.g. antlers, claws, copy"></label>
+    </div>
+    <ul id="threat-list" class="threats"></ul>
+  </section>
+
+  <footer class="foot">
+    <p>Independent offline companion tool for <a href="https://lastelevatorgame.org/">The Last Elevator</a> (unaffiliated with Hirako's original game). Source on <a href="https://github.com/cydiz/lastelevator-shift-kit">GitHub</a> · Contact: <a href="mailto:hello@lastelevatorgame.org">hello@lastelevatorgame.org</a></p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

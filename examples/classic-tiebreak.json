@@ -1,0 +1,16 @@
+{
+  "runA": {
+    "label": "Attempt 1",
+    "mode": "classic",
+    "saved": 15,
+    "stops": 32,
+    "time": "2:34.120"
+  },
+  "runB": {
+    "label": "Attempt 2",
+    "mode": "classic",
+    "saved": 15,
+    "stops": 32,
+    "time": "2:41.880"
+  }
+}

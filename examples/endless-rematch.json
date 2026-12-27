@@ -1,0 +1,16 @@
+{
+  "runA": {
+    "label": "Player A",
+    "mode": "endless",
+    "stops": 24,
+    "saved": 11,
+    "time": "2:12.450"
+  },
+  "runB": {
+    "label": "Player B",
+    "mode": "endless",
+    "stops": 24,
+    "saved": 10,
+    "time": "2:05.100"
+  }
+}

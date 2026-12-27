@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "The Last Elevator \u2014 Offline Shift Kit",
+  "version": "1.0.0",
+  "description": "Zero-permission offline run comparator, 32-stop checkpoint tracker, and 12-monster field reference for lastelevatorgame.org.",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "The Last Elevator Shift Kit"
+  },
+  "permissions": []
+}

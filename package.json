@@ -1,0 +1,44 @@
+{
+  "name": "lastelevator-shift-kit",
+  "version": "1.0.0",
+  "description": "Offline companion toolkit, run comparator, 32-stop checkpoint tracker, and 12-threat field reference for The Last Elevator browser horror game (lastelevatorgame.org).",
+  "type": "module",
+  "main": "./src/kit.mjs",
+  "exports": {
+    ".": "./src/kit.mjs"
+  },
+  "bin": {
+    "lastelevator-kit": "./bin/cli.mjs"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "src/kit.mjs",
+    "bin/cli.mjs",
+    "guides/",
+    "examples/"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "the-last-elevator",
+    "horror-game",
+    "anomaly-horror",
+    "browser-game",
+    "companion-tool",
+    "run-comparator"
+  ],
+  "license": "MIT",
+  "homepage": "https://lastelevatorgame.org/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cydiz/lastelevator-shift-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cydiz/lastelevator-shift-kit/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
